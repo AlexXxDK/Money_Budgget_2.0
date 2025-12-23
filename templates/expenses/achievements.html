@@ -1,0 +1,68 @@
+{% extends 'expenses/base.html' %}
+
+{% block content %}
+<div class="achievements-container">
+    <h2>Достижения</h2>
+    <div class="achievements-list">
+        {% for achievement in achievements %}
+        <div class="achievement-item {% if achievement.id in user_achievements %}earned{% else %}locked{% endif %}">
+            <h3>{{ achievement.name }}</h3>
+            <p>{{ achievement.description }}</p>
+            {% if achievement.id in user_achievements %}
+            <span class="status">Получено</span>
+            {% else %}
+            <span class="status">Не получено</span>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p>Достижений пока нет.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.achievements-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.achievement-item {
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+.achievement-item.earned {
+    background: #e0f7fa;
+    border-color: #4fc3f7;
+}
+
+.achievement-item.locked {
+    opacity: 0.6;
+}
+
+.status {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.achievement-item.earned .status {
+    color: #0288d1;
+}
+
+.achievement-item.locked .status {
+    color: #b0bec5;
+}
+</style>
+{% endblock %}

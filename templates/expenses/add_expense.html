@@ -1,0 +1,120 @@
+{% extends "expenses/base.html" %}
+
+{% block title %}Добавить расход{% endblock %}
+
+{% block content %}
+    <style>
+        .form-card {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 500px;
+            padding-right: 30px;
+        }
+
+        .page-title {
+            text-align: left;
+            font-size: 32px;
+            font-weight: 700;
+            color: #34495e;
+            margin-top: 0;
+            margin-bottom: 30px;
+            width: 100%;
+            padding-left: 0;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .form-card p {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-card label {
+            font-weight: 600;
+            color: #34495e;
+            font-size: 15px;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            background-color: #ffffff;
+            box-shadow: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1abc9c;
+            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.2);
+            background-color: #fff;
+        }
+
+        .submit-btn {
+            padding: 15px;
+            background: linear-gradient(90deg, #1abc9c 0%, #16a085 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(26, 188, 156, 0.4);
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(90deg, #16a085 0%, #1abc9c 100%);
+            box-shadow: 0 6px 20px rgba(26, 188, 156, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(26, 188, 156, 0.3);
+        }
+
+        ul.errorlist {
+            list-style: none;
+            padding: 0;
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+
+    <h1 class="page-title">Добавить расход</h1>
+
+    <div class="form-card">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="submit-btn">Сохранить</button>
+        </form>
+    </div>
+{% endblock %}

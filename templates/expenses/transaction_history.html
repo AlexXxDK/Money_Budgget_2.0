@@ -1,0 +1,241 @@
+{% extends 'expenses/base.html' %}
+
+{% block title %}{{ meta.title|default:"История транзакций" }}{% endblock %}
+
+{% block head_extra %}
+    <PRtent="{{ meta.description|default:'Просмотр истории всех финансовых записей и расходов.' }}">
+{% endblock head_extra %}
+
+
+{% block custom_css_vars %}
+{% load static %}
+:root {
+    --background-image-url: url('{% static "gradient_bg.png" %}');
+
+    --tree-image-url: url('{% static "transaction_bg.png" %}');
+
+    --tree-display: block;
+}
+{% endblock custom_css_vars %}
+
+{% block content %}
+<div class="transaction-history-page">
+    <h1 class="page-title">{{ meta.description|default:"История транзакций" }}</h1>
+    <div class="transaction-list-container">
+        {% for transaction in transactions %}
+            <div class="transaction-item">
+                <div class="transaction-details">
+                    <p class="transaction-amount-label">
+                        <span class="category-info">
+                            <a href="{% url 'expense_detail' transaction.slug %}">
+                                Потрачено на <span class="category-name">{{ transaction.category.name }}</span>
+                            </a>
+                        </span>
+                    </p>
+                    <p class="transaction-date">({{ transaction.date|date:"d M Y" }})</p>
+                </div>
+                <div class="transaction-summary">
+                    <span class="amount-value">{{ transaction.amount }} BYN</span>
+                    <span class="amount-currency">BYN</span>
+
+                    <span class="amount-duplicate">({{ transaction.amount }} BYN)</span>
+                </div>
+            </div>
+        {% empty %}
+            <p class="no-transactions" style="display: none;">У вас пока нет транзакций.</p>
+        {% endfor %}
+    </div>
+
+    <div class="pagination">
+        <span class="current">
+            Страница {{ transactions.number }} из {{ transactions.paginator.num_pages }}
+        </span>
+        <span class="step-links">
+            {% if transactions.has_previous %}
+                <a href="?page=1">&laquo; Первая</a>
+                <a href="?page={{ transactions.previous_page_number }}">Предыдущая</a>
+            {% endif %}
+
+            <span class="current">
+                Страница {{ transactions.number }} из {{ transactions.paginator.num_pages }}
+            </span>
+
+            {% if transactions.has_next %}
+                <a href="?page={{ transactions.next_page_number }}">Следующая</a>
+                <a href="?page={{ transactions.paginator.num_pages }}">Последняя &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+</div>
+
+<style>
+body {
+    background-image: var(--background-image-url);
+    background-position: 0px;
+    background-size: 2200px auto, cover;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: fixed;
+}
+
+.tree-graphic {
+    top: 50px;
+    bottom: auto;
+    right: 0;
+    left: auto;
+    width: 1200px;
+    height: 1200px;
+    background-position: top right;
+    background-size: contain;
+}
+
+.transaction-history-page {
+    margin: 0 20px;
+    max-width: calc(100% - 40px);
+}
+
+.page-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: #34495e;
+    margin-bottom: 30px;
+    text-align: center;
+    margin-left: 0;
+}
+
+.transaction-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    padding: 0 20px;
+    margin: 0 auto;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 25px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.transaction-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.transaction-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.transaction-amount-label {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #5c6e7a;
+}
+
+.transaction-details .category-info {
+    color: #34495e;
+}
+
+.transaction-details .category-info a {
+    color: #1abc9c;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.transaction-details .category-info a:hover {
+    color: #16a085;
+    text-decoration: underline;
+}
+
+.transaction-details .category-name {
+    font-weight: 700;
+    color: #1abc9c;
+}
+
+.transaction-details .transaction-date {
+    font-size: 0.9em;
+    font-style: italic;
+    color: #95a5a6;
+}
+
+.transaction-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+.transaction-summary .amount-value {
+    color: #27ae60;
+}
+
+.transaction-summary .amount-currency {
+    display: none;
+}
+
+.transaction-summary .amount-duplicate {
+    font-size: 0.85em;
+    font-weight: 400;
+    color: #95a5a6;
+    margin-top: 5px;
+}
+
+.pagination {
+    margin-top: 30px;
+    text-align: center;
+    padding: 0 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.pagination .current {
+    font-size: 1em;
+    color: #7f8c8d;
+}
+
+.no-transactions {
+    font-size: 1.2em;
+    color: #e74c3c;
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+}
+
+@media (max-width: 500px) {
+    .transaction-history-page {
+        margin: 0 10px;
+    }
+
+    .transaction-list-container,
+    .pagination,
+    .page-title {
+        padding: 0 10px;
+        margin-left: 0;
+        margin: 0 auto;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .transaction-summary {
+        align-items: flex-start;
+    }
+}
+</style>
+{% endblock %}

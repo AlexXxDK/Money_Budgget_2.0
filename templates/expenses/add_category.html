@@ -1,0 +1,241 @@
+{% extends 'expenses/base.html' %}
+
+{% block title %}
+Управление категориями
+{% endblock %}
+
+{% block content %}
+<div class="category-management-page">
+    <h1 class="page-title">Управление категориями</h1>
+
+    <div class="form-container blur-card">
+        <h2>Добавить новую категорию</h2>
+        <form method="post" class="styled-form">
+            {% csrf_token %}
+            <div class="form-row">
+                <label for="{{ form.name.id_for_label }}">Категория:</label>
+                {{ form.name }}
+            </div>
+            <button type="submit" class="btn btn-save">Добавить</button>
+        </form>
+    </div>
+
+    <div class="category-container">
+        <h2>Существующие категории</h2>
+        <div class="category-grid">
+            {% if categories %}
+                {% for category in categories %}
+                    <div class="category-card">
+                        <div class="category-header">
+                            <i class="fas fa-tag category-icon"></i>
+                            <span class="category-name">{{ category.name }}</span>
+                        </div>
+                        <form method="post" action="{% url 'delete_category' category.id %}" class="delete-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-delete">Удалить</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="category-card" data-category="Транспорт">
+                    <div class="category-header">
+                        <i class="fas fa-car-side category-icon"></i>
+                        <span class="category-name">Транспорт</span>
+                    </div>
+                    <form class="delete-form"><button type="submit" class="btn btn-delete">Удалить</button></form>
+                </div>
+                <div class="category-card" data-category="Медицина">
+                    <div class="category-header">
+                        <i class="fas fa-heartbeat category-icon"></i>
+                        <span class="category-name">Медицина</span>
+                    </div>
+                    <form class="delete-form"><button type="submit" class="btn btn-delete">Удалить</button></form>
+                </div>
+                <div class="category-card" data-category="Развлечения">
+                    <div class="category-header">
+                        <i class="fas fa-popcorn category-icon"></i>
+                        <span class="category-name">Развлечения</span>
+                    </div>
+                    <form class="delete-form"><button type="submit" class="btn btn-delete">Удалить</button></form>
+                </div>
+                <div class="category-card" data-category="Путешествия">
+                    <div class="category-header">
+                        <i class="fas fa-plane category-icon"></i>
+                        <span class="category-name">Путешествия</span>
+                    </div>
+                    <form class="delete-form"><button type="submit" class="btn btn-delete">Удалить</button></form>
+                </div>
+                <p class="no-categories-message" style="display: none;">Категорий пока нет.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-title {
+        font-size: 2.2em;
+        font-weight: 700;
+        color: #34495e;
+        margin-bottom: 30px;
+        margin-left: 20px;
+    }
+
+    h2 {
+        font-size: 1.4em;
+        color: #34495e;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 0 20px 40px;
+        padding: 30px;
+        border-radius: 20px;
+        background-color: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .form-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .form-row label {
+        white-space: nowrap;
+        font-weight: 500;
+        color: #34495e;
+        flex-shrink: 0;
+    }
+
+    .styled-form input[type="text"],
+    .styled-form input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #dcdcdc;
+        border-radius: 10px;
+        font-size: 1em;
+        background-color: #f7f7f7;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        box-sizing: border-box;
+    }
+
+    .styled-form input[type="text"]:focus,
+    .styled-form input:focus {
+        outline: none;
+        border-color: #1abc9c;
+        background-color: #fff;
+        box-shadow: 0 0 5px rgba(26, 188, 156, 0.3);
+    }
+
+    .styled-form .btn {
+        width: auto;
+        padding: 12px 25px;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s;
+    }
+
+    .btn-save {
+        background: linear-gradient(45deg, #1abc9c, #16a085);
+        color: white;
+    }
+
+    .btn-save:hover {
+        background: linear-gradient(45deg, #16a085, #1abc9c);
+        transform: translateY(-1px);
+    }
+
+
+    .category-container {
+        margin: 0 20px;
+        max-width: 1000px;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .category-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 20px;
+        min-height: 120px;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .category-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .category-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+
+    .category-icon {
+        font-size: 30px;
+        color: #3498db;
+        padding: 10px;
+        background-color: #ecf0f1;
+        border-radius: 10px;
+    }
+
+    .category-card[data-category="Транспорт"] .category-icon { color: #e74c3c; }
+    .category-card[data-category="Медицина"] .category-icon { color: #27ae60; }
+    .category-card[data-category="Развлечения"] .category-icon { color: #f39c12; }
+    .category-card[data-category="Путешествия"] .category-icon { color: #9b59b6; }
+    .category-card:not([data-category]) .category-icon { color: #1abc9c; }
+
+
+    .category-name {
+        font-weight: 700;
+        font-size: 1.1em;
+        color: #34495e;
+    }
+
+    .delete-form {
+        margin-top: auto;
+    }
+
+    .btn-delete {
+        background-color: #fcebeb;
+        color: #e74c3c;
+        font-size: 0.9em;
+        padding: 8px 15px;
+        border: 1px solid #e74c3c33;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .btn-delete:hover {
+        background-color: #f7e0e0;
+    }
+
+    @media (max-width: 768px) {
+        .category-grid {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+        .form-container, .category-container {
+            margin: 0 10px;
+        }
+    }
+</style>
+{% endblock %}

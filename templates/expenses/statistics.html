@@ -1,0 +1,259 @@
+{% extends "expenses/base.html" %}
+
+{% block title %}Статистика расходов{% endblock %}
+
+{% block content %}
+    <style>
+.page-container {
+    padding: 20px;
+    background-color: #f7f9fb;
+    flex-grow: 1;
+    width: 80%;
+}
+
+.main-title {
+    font-size: 1.8em;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.statistics-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.statistics-graphs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.graph-item {
+    background-color: #ffffff;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.graph-item h2 {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f3f5;
+}
+
+.graph-item img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 5px;
+}
+
+.recommendations-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 15px;
+}
+
+.recommendation-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background-color: #eafaf1;
+    border: 1px solid #1abc9c;
+    border-radius: 8px;
+    padding: 15px 20px;
+}
+
+.check-icon {
+    color: #1abc9c;
+    font-size: 1.5em;
+    line-height: 1.2;
+}
+
+.recommendation-text-content {
+    color: #2c3e50;
+    font-size: 1em;
+    line-height: 1.4;
+}
+
+.numbers-and-forecast-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.number-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.card-data {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.card-description {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+.up-arrow {
+    color: #2ecc71;
+    font-size: 1.5em;
+}
+
+.forecast-list-item {
+    background-color: #ffffff;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-top: 10px;
+}
+
+.statistics-section {
+    background-color: #ffffff;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+}
+
+.statistics-section h2 {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f3f5;
+}
+
+.forecast-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.forecast-list li {
+    background-color: #f7f9fb;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 10px;
+    font-size: 1em;
+    color: #2c3e50;
+}
+
+.forecast-list li:last-child {
+    margin-bottom: 0;
+}
+
+.info-text {
+    color: #7f8c8d;
+    text-align: center;
+    font-size: 1em;
+    margin: 10px 0;
+}
+
+    </style>
+<div class="page-container">
+    <h1 class="main-title">Статистика расходов</h1>
+
+    <div class="statistics-wrapper">
+        <div class="statistics-graphs">
+            <div class="graph-item">
+                <h2>Исторические расходы</h2>
+                <img src="data:image/png;base64,{{ graph_url1 }}" alt="Исторические расходы">
+            </div>
+            {% if graph_url3 %}
+            <div class="graph-item">
+                <h2>Прогноз расходов на следующие 3 месяца</h2>
+                <img src="data:image/png;base64,{{ graph_url3 }}" alt="Прогноз расходов">
+            </div>
+            {% endif %}
+
+            <div class="graph-item">
+                <h2>Распределение расходов по категориям</h2>
+                <img src="data:image/png;base64,{{ graph_url2 }}" alt="Распределение расходов по категориям">
+            </div>
+
+            <div class="graph-item">
+                <h2>Динамика расходов по категориям</h2>
+                <img src="data:image/png;base64,{{ graph_url4 }}" alt="Динамика расходов по категориям">
+            </div>
+        </div>
+
+        <div class="recommendations-section">
+            <h2 class="section-title">Рекомендации</h2>
+            <div class="recommendation-block">
+                <span class="check-icon">✓</span>
+                <p class="recommendation-text-content">
+                    Рекомендуем уменьшить лимиты расходов, так как ваша зависимость от категории выше среднего.{{ recommendation }}
+                </p>
+            </div>
+        </div>
+
+        <div class="numbers-and-forecast-section">
+            <div class="number-card">
+                <div>
+                    <div class="card-data">262/128</div>
+                    <div class="card-description">Превышение лимита в текущем месяце</div>
+                </div>
+                <span class="up-arrow">↑</span>
+            </div>
+
+            <div class="number-card">
+                <div>
+                    <div class="card-data">36.8</div>
+                    <div class="card-description">Средний расход на 3 месяца</div>
+                </div>
+                <span class="up-arrow">↑</span>
+            </div>
+        </div>
+        <div class="statistics-section">
+        <h2>Прогноз на следующие 3 месяца</h2>
+        {% if forecast %}
+            <ul class="forecast-list">
+                {% for value in forecast %}
+                    <li>{{ value }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="info-text">Прогноз не доступен</p>
+        {% endif %}
+    </div>
+    </div>
+</div>
+{% endblock %}

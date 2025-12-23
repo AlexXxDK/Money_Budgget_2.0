@@ -1,0 +1,217 @@
+{% extends 'expenses/base.html' %}
+
+{% block sidebar_display %}none{% endblock %}
+{% block main_container_margin %}0{% endblock %}
+{% block main_container_margin_lg %}0{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="auth-title">Создайте аккаунт</h1>
+            <p class="auth-subtitle">Зарегистрируйтесь, чтобы получить доступ ко всем возможностям</p>
+        </div>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="error-message">
+                    {% for error in field.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if field.help_text %}
+                <div class="help-text">{{ field.help_text }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="btn-text">Зарегистрироваться</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <div class="auth-footer">
+                <p class="auth-link">
+                    Уже есть аккаунт? <a href="{% url 'login' %}" class="link">Войти</a>
+                </p>
+                <p class="terms-text">
+                    Нажимая "Зарегистрироваться", вы соглашаетесь с нашими
+                    <a href="#" class="link">Условиями использования</a> и
+                    <a href="#" class="link">Политикой конфиденциальности</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.auth-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 60px);
+    padding: 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    padding: 40px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    font-size: 16px;
+    color: #718096;
+    margin: 0;
+}
+
+.auth-form {
+    margin-top: 24px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: all 0.3s;
+    background-color: #f8fafc;
+}
+
+.form-group input:focus {
+    border-color: #1abc9c;
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.2);
+    background-color: white;
+}
+
+.form-group input::placeholder {
+    color: #a0aec0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background-color: #1abc9c;
+    color: white;
+    border: none;
+    padding: 14px;
+}
+
+.btn-primary:hover {
+    background-color: #16a085;
+    transform: translateY(-2px);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-text {
+    margin-right: 8px;
+}
+
+.btn-icon {
+    font-size: 18px;
+}
+
+.auth-footer {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.auth-link {
+    font-size: 14px;
+    color: #718096;
+    margin: 8px 0;
+}
+
+.terms-text {
+    font-size: 12px;
+    color: #a0aec0;
+    margin-top: 20px;
+    line-height: 1.5;
+}
+
+.link {
+    color: #1abc9c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    color: #e53e3e;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.help-text {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 30px 20px;
+    }
+
+    .auth-title {
+        font-size: 24px;
+    }
+
+    .terms-text {
+        font-size: 11px;
+    }
+}
+</style>
+{% endblock %}

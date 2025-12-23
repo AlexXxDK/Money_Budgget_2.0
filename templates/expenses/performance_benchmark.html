@@ -1,0 +1,15 @@
+{% extends 'expenses/base.html' %}
+{% block title %}{{ meta.title }}{% endblock %}
+{% block content %}
+<h1>Тест производительности</h1>
+<ul>
+{% for item in data %}
+    {% if not item.graph_url %}
+        <li><a href="{% url 'expense_detail' item.slug %}">{{ item.title }} - {{ item.amount }} руб.</a></li>  <!-- NEW: Ссылки на детали -->
+    {% endif %}
+{% endfor %}
+</ul>
+{% if data.50.graph_url %}
+    <img src="data:image/png;base64,{{ data.50.graph_url }}" alt="График">  <!-- LCP элемент -->
+{% endif %}
+{% endblock %}

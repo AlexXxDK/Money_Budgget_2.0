@@ -1,0 +1,363 @@
+{% extends 'expenses/base.html' %}
+
+{% block title %}
+Семейный аккаунт
+{% endblock %}
+
+{% block content %}
+<div class="family-container">
+    {% if not user.family %}
+    <div class="create-family-section">
+        <h2>Создать семейный аккаунт</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ family_form.as_p }}
+            <button type="submit" name="create_family" class="btn btn-primary">
+                Создать семейную группу
+            </button>
+        </form>
+    </div>
+    {% else %}
+    <div class="family-info">
+        <h2 class="family-title">Семейная группа: {{ family.name }}</h2>
+        <p class="family-meta">Создана: {{ family.created_at|date:"d.m.Y" }}</p>
+
+        <div class="members-section card-section">
+            <h3>Участники группы</h3>
+            <ul class="members-list">
+                {% for member in members %}
+                <li>
+                    <span class="member-details">
+                        {{ member.username }} ({{ member.email }})
+                    </span>
+                    <span class="member-actions">
+                        {% if member == user %}
+                        <span class="badge-you">Вы</span>
+                        {% elif member == family.created_by %}
+                        <span class="badge-creator">Создатель</span>
+                        {% else %}
+                        <form method="post" class="inline-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="member_id" value="{{ member.id }}">
+                            <button type="submit" name="remove_member" class="btn btn-danger">Удалить</button>
+                        </form>
+                        {% endif %}
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+
+            <div class="add-member">
+                <h4>Добавить участника</h4>
+                <form method="post" class="add-member-form">
+                    {% csrf_token %}
+                    {{ add_member_form.as_p }}
+                    <button type="submit" name="add_member" class="btn btn-secondary">
+                        Добавить
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="family-expenses card-section">
+            <h3>Общие расходы</h3>
+            <div class="expenses-list">
+                {% for expense in family_expenses %}
+                <div class="expense-item">
+                    <span class="amount">{{ expense.amount }} BYN</span>
+                    <span class="category">{{ expense.category.name }}</span>
+                    <span class="date">{{ expense.date|date:"d.m.Y" }}</span>
+                    <span class="user">({{ expense.user.username }})</span>
+                </div>
+                {% empty %}
+                <p class="no-data">
+                    <i class="fas fa-box-open"></i> Пока нет общих расходов.
+                </p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.family-container {
+    max-width: 900px;
+    margin: 30px 20px;
+    padding: 30px;
+    background: #fdfdff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #e0e0e0;
+}
+
+.family-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: #34495e;
+    margin-bottom: 5px;
+}
+
+.family-meta {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin-bottom: 30px;
+}
+
+h2, h3, h4 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.card-section {
+    margin-top: 30px;
+    padding: 25px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+}
+
+.badge-creator, .badge-you {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.badge-creator {
+    background: #3498db;
+    color: white;
+}
+
+.badge-you {
+    background: #1abc9c;
+    color: white;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1em;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #1abc9c, #16a085);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #16a085, #1abc9c);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(45deg, #2980b9, #3498db);
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    border-radius: 8px;
+    margin-left: 10px;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.create-family-section {
+    text-align: center;
+    padding: 40px;
+    background: #f8f9fa;
+    border-radius: 20px;
+    border: 2px dashed #dcdcdc;
+}
+
+.create-family-section h2 {
+    margin-top: 0;
+    color: #34495e;
+}
+
+.create-family-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.members-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.members-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.05em;
+    color: #34495e;
+}
+
+.members-list li:last-child {
+    border-bottom: none;
+}
+
+.member-actions {
+    display: flex;
+    align-items: center;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.add-member {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.add-member h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.add-member-form {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.family-expenses {
+    margin-top: 40px;
+}
+
+.expenses-list {
+    margin-top: 15px;
+}
+
+.expense-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #fafafa;
+    border-radius: 10px;
+    border-left: 5px solid #e74c3c;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.expense-item .amount {
+    font-weight: 700;
+    color: #e74c3c;
+}
+
+.expense-item .category {
+    font-weight: 500;
+    color: #34495e;
+}
+
+.expense-item .date, .expense-item .user {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    text-align: right;
+}
+.expense-item .date {
+    grid-column: 3;
+}
+.expense-item .user {
+    grid-column: 4;
+}
+
+.no-data {
+    text-align: center;
+    padding: 30px;
+    color: #7f8c8d;
+    font-style: italic;
+    background: #f7f7f7;
+    border-radius: 10px;
+}
+
+.no-data i {
+    margin-right: 8px;
+    color: #bdc3c7;
+}
+
+@media (max-width: 600px) {
+    .family-container {
+        padding: 20px;
+        margin: 15px 10px;
+    }
+
+    .add-member-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .expense-item {
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 10px;
+        font-size: 0.9em;
+    }
+
+    .expense-item .amount {
+        grid-column: 1 / 2;
+    }
+
+    .expense-item .category {
+        grid-column: 2 / 3;
+        text-align: right;
+    }
+
+    .expense-item .date {
+        grid-column: 1 / 2;
+        text-align: left;
+    }
+
+    .expense-item .user {
+        grid-column: 2 / 3;
+        text-align: right;
+    }
+
+    .members-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .member-actions {
+        margin-top: 5px;
+    }
+    .badge-creator, .badge-you {
+        margin-left: 0;
+        margin-right: 10px;
+    }
+}
+</style>
+
+{% endblock %}

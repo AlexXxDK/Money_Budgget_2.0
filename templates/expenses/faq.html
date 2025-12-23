@@ -1,0 +1,172 @@
+{% extends 'expenses/base.html' %}
+
+{% block title %}
+FAQ
+{% endblock %}
+
+{% block content %}
+<div class="faq-page-content">
+    <h2 class="page-title">Часто задаваемые вопросы</h2>
+
+    <div class="faq-container">
+        <div class="faq-item">
+            <div class="faq-question active">
+                <span class="question-text">Как добавить категорию?</span>
+                <span class="arrow-icon"></span>
+            </div>
+            <div class="faq-answer open">
+                <p>Вы можете добавить новую категорию на странице **"Управление категориями"**. Перейдите туда через боковое меню, заполните форму с названием категории и нажмите **"Добавить категорию"**. Это позволит вам создать новую категорию для ваших расходов.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">Как удалить категорию?</span>
+                <span class="arrow-icon"></span>
+            </div>
+            <div class="faq-answer">
+                <p>Чтобы удалить категорию, перейдите на страницу **"Управление категориями"**, найдите категорию, которую хотите удалить, и нажмите кнопку **"Удалить"** рядом с ней. Помните, что при удалении категории все связанные с ней расходы тоже будут удалены.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">Как добавить расход?</span>
+                <span class="arrow-icon"></span>
+            </div>
+            <div class="faq-answer">
+                <p>Для добавления нового расхода перейдите на страницу **"Добавить новый расход"** и заполните форму. Укажите сумму, категорию расхода и дату. Нажмите **"Сохранить"**, чтобы добавить расход в вашу учетную запись.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">Как удалить расход?</span>
+                <span class="arrow-icon"></span>
+            </div>
+            <div class="faq-answer">
+                <p>Чтобы удалить расход, перейдите на страницу **"Статистика"** или **"История расходов"**, найдите расход, который хотите удалить, и нажмите кнопку **"Удалить"** рядом с ним.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">Что такое прогноз расходов?</span>
+                <span class="arrow-icon"></span>
+            </div>
+            <div class="faq-answer">
+                <p>Прогноз расходов позволяет предсказать будущие траты на основе ваших исторических данных. Вы можете увидеть, сколько в среднем вы тратите в каждой категории, и на основе этого планировать будущие расходы.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .faq-page-content {
+        padding: 20px;
+        width: 80%;
+        flex-grow: 1;
+        background-color: #f7f9fb;
+    }
+
+    .page-title {
+        color: #34495e;
+        font-size: 1.8em;
+        margin-bottom: 25px;
+        padding-left: 20px;
+        border-bottom: 2px solid #e0e6ed;
+        padding-bottom: 10px;
+    }
+
+    .faq-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .faq-item {
+        background-color: #ffffff;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e0e6ed;
+    }
+
+    .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        font-size: 1.1em;
+        font-weight: 500;
+        color: #34495e;
+        cursor: pointer;
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        border-radius: 8px;
+    }
+
+    .faq-question.active {
+        background-color: #e6f7ef;
+        color: #16a085;
+        border: 1px solid #1abc9c;
+    }
+
+    .faq-question:hover:not(.active) {
+        background-color: #f4f7f9;
+    }
+
+    .arrow-icon {
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid #34495e;
+        transition: transform 0.3s;
+        margin-left: 10px;
+    }
+
+    .faq-question.active .arrow-icon {
+        border-top: 5px solid #16a085;
+        transform: rotate(180deg);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        padding: 0 20px;
+        color: #5d6d7e;
+    }
+
+    .faq-answer.open {
+        max-height: 200px;
+        padding: 10px 20px 20px 20px;
+    }
+
+    .faq-answer p {
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .faq-item:first-child .faq-question.active {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const questions = document.querySelectorAll('.faq-question');
+
+        questions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+
+                question.classList.toggle('active');
+
+                answer.classList.toggle('open');
+            });
+        });
+    });
+</script>
+{% endblock %}

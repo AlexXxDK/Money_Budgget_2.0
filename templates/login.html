@@ -1,0 +1,115 @@
+{% extends 'expenses/base.html' %}
+
+{% block sidebar_display %}none{% endblock %}
+{% block main_container_margin %}0{% endblock %}
+{% block main_container_margin_lg %}0{% endblock %}
+
+{% block content %}
+<style>
+    .auth-container {
+        max-width: 400px;
+        margin: 100px auto;
+        padding: 40px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        text-align: center;
+    }
+
+    .auth-container h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+        color: #2c3e50;
+    }
+
+    .auth-container form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: left;
+    }
+
+    .auth-container label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+
+    .auth-container input[type="text"],
+    .auth-container input[type="password"],
+    .auth-container input[type="email"] {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        transition: border 0.3s;
+    }
+
+    .auth-container input:focus {
+        border-color: #1abc9c;
+        outline: none;
+    }
+
+    .auth-container button[type="submit"] {
+        background-color: #1abc9c;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    .auth-container button[type="submit"]:hover {
+        background-color: #16a085;
+        transform: translateY(-2px);
+    }
+
+    .auth-container .auth-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.95rem;
+    }
+
+    .auth-container .auth-link a {
+        color: #1abc9c;
+        text-decoration: none;
+    }
+
+    .auth-container .auth-link a:hover {
+        text-decoration: underline;
+    }
+
+    .auth-container .errorlist,
+    .auth-container .helptext {
+        font-size: 0.85rem;
+        color: #e74c3c;
+        list-style: none;
+        margin: 5px 0 0 0;
+        padding: 0;
+    }
+</style>
+
+<div class="auth-container">
+        <h2>Вход</h2>
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="{{ form.username.id_for_label }}">Имя пользователя:</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <div class="errorlist">{{ form.username.errors }}</div>
+            {% endif %}
+
+            <label for="{{ form.password.id_for_label }}">Пароль:</label>
+            {{ form.password }}
+            {% if form.password.errors %}
+                <div class="errorlist">{{ form.password.errors }}</div>
+            {% endif %}
+
+            <button type="submit">Войти</button>
+        </form>
+        <p class="auth-link">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+    </div>
+{% endblock %}

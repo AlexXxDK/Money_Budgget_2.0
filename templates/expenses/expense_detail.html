@@ -1,0 +1,8 @@
+{% extends 'expenses/base.html' %}
+{% block title %}{{ meta.title }}{% endblock %}
+{% block content %}
+<h1>{{ expense.amount }} руб. - {{ expense.category.name }}</h1>
+<p>Дата: {{ expense.date }} | Автор: {{ expense.user.username }}</p>
+<p>Семья: {{ expense.family.name }}</p>
+<!-- Meta уже в head -->
+{% endblock %}
